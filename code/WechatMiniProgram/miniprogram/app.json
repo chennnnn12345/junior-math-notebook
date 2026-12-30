@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/index/index",
+    "pages/mistakes/index",
+    "pages/review/index",
+    "pages/print/index",
+    "pages/mistake/index",
+    "pages/transfer/index",
+    "pages/web-login/index",
+    "pages/classroom/index"
+  ],
+  "window": {
+    "backgroundColor": "#F4F6FB",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F4F6FB",
+    "navigationBarTitleText": "AI 错题本",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#68758E",
+    "selectedColor": "#2852D5",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "拍照",
+        "iconPath": "assets/tabs/camera.png",
+        "selectedIconPath": "assets/tabs/camera-active.png"
+      },
+      {
+        "pagePath": "pages/mistakes/index",
+        "text": "错题",
+        "iconPath": "assets/tabs/book.png",
+        "selectedIconPath": "assets/tabs/book-active.png"
+      },
+      {
+        "pagePath": "pages/review/index",
+        "text": "复习",
+        "iconPath": "assets/tabs/review.png",
+        "selectedIconPath": "assets/tabs/review-active.png"
+      },
+      {
+        "pagePath": "pages/print/index",
+        "text": "打印",
+        "iconPath": "assets/tabs/print.png",
+        "selectedIconPath": "assets/tabs/print-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

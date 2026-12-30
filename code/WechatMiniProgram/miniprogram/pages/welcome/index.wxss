@@ -1,0 +1,17 @@
+.welcome { max-width: 860rpx; margin: 0 auto; padding-top: 104rpx; }
+.welcome-header { margin-bottom: 58rpx; }
+.welcome-brand { display: block; margin-bottom: 22rpx; color: #3457ae; font-size: 24rpx; font-weight: 650; }
+.role-card {
+  display: flex; align-items: center; gap: 22rpx; width: 100%; min-height: 152rpx;
+  margin: 0; padding: 24rpx; text-align: left; color: #172448;
+  border: 1rpx solid #dce5f5; border-radius: 26rpx; background: #fff;
+}
+.role-card.teacher { border-color: #d5e7e1; background: #f9fdfb; }
+.role-icon {
+  width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center;
+  flex: none; border-radius: 20rpx; background: #eaf0ff;
+}
+.teacher .role-icon { background: #e1f2eb; }
+.role-icon image { width: 42rpx; height: 42rpx; }
+.role-title { display: block; font-size: 34rpx; font-weight: 700; line-height: 1.4; }
+.role-pressed { opacity: .82; }

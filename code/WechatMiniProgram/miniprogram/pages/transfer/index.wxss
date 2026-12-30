@@ -1,0 +1,6 @@
+.step-card { padding: 4rpx 23rpx; }
+.step { display: flex; align-items: center; gap: 17rpx; padding: 20rpx 0; }
+.step + .step { border-top: 1rpx solid #e8edf6; }
+.step-index { flex: none; width: 42rpx; height: 42rpx; border-radius: 12rpx; background: #e9efff; color: #2852d5; text-align: center; line-height: 42rpx; font-weight: 700; font-size: 23rpx; }
+
+.step-instruction { display: block; margin-top: 8rpx; color: #263756; font-size: 28rpx; }

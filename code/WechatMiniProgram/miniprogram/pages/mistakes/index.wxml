@@ -1,0 +1,35 @@
+<view class="screen">
+  <view class="page-heading">
+    <text class="page-title">错题快览</text>
+  </view>
+
+  <view class="card mistakes-toolbar">
+    <view class="search">
+      <view class="search-icon" aria-hidden="true"></view>
+      <input class="search-input" aria-label="搜索题目或知识点" placeholder="搜索题目或知识点" placeholder-class="search-placeholder" bindinput="search" value="{{keyword}}" confirm-type="search" />
+    </view>
+    <view class="filters">
+      <button wx:for="{{topics}}" wx:key="*this" size="mini" class="filter {{topic === item ? 'active' : ''}}" data-topic="{{item}}" bindtap="changeTopic">{{item}}</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-heading">
+      <text class="section-title">最近错题</text>
+      <text class="caption">{{visibleMistakes.length}} 道示例</text>
+    </view>
+    <view class="stack" wx:if="{{visibleMistakes.length}}">
+      <navigator wx:for="{{visibleMistakes}}" wx:key="id" class="card mistake-row" url="/pages/mistake/index?id={{item.id}}" hover-class="pressed">
+        <view class="math-mark" aria-hidden="true">{{item.mark}}</view>
+        <view class="row-copy">
+          <text class="row-title">{{item.title}}</text>
+          <text class="row-meta">{{item.knowledge}} · {{item.date}}</text>
+        </view>
+        <text class="pill {{item.tone}}">{{item.status}}</text>
+      </navigator>
+    </view>
+    <view class="card empty" wx:else>
+      <text class="row-title">没有匹配的错题</text>
+    </view>
+  </view>
+</view>

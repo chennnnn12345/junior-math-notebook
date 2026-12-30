@@ -1,0 +1,27 @@
+# Local verification files and temporary Office documents
+/.acceptance/
+~$*
+*.log
+Thumbs.db
+.DS_Store
+
+# Account data, credentials and local settings
+.env
+.env.*
+!.env.example
+*.dpapi
+cloud-login-key.json
+*.pem
+*.key
+*.pfx
+*.sqlite3
+*.sqlite3-*
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Local development environments
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,8 @@
+.venv-ocr/
+.ocr-cache/
+__pycache__/
+/DateBase/data/
+node_modules/
+/WechatMiniProgram/project.private.config.json
+/DateBase/exam_bank/assets.zip
+/DateBase/exam_bank/questions.json

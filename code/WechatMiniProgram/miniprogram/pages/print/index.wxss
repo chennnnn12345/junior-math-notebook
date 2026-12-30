@@ -1,0 +1,9 @@
+.selection-card, .settings-card { padding: 0 24rpx; }
+.print-heading { padding-top: 19rpx; margin: 0 0 9rpx; }
+.print-row, .settings-row { display: flex; align-items: center; gap: 16rpx; padding: 15rpx 0; }
+.print-row + .print-row, .settings-row + .settings-row { border-top: 1rpx solid #e8edf6; }
+.print-row .row-title, .settings-row .row-title { font-size: 26rpx; }
+.print-row .row-meta { margin-top: 3rpx; font-size: 22rpx; }
+.print-checkbox { flex: none; transform: scale(.77); transform-origin: left center; margin-right: -7rpx; }
+.settings-switch { flex: none; transform: scale(.84); transform-origin: right center; }
+.print-settings { margin-top: 28rpx; }

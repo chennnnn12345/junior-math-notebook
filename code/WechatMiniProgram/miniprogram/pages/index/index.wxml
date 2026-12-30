@@ -1,0 +1,90 @@
+<view class="screen home-screen">
+  <view class="home-intro">
+    <view class="brand-label"><view class="brand-dot"></view><text>初中数学</text></view>
+  </view>
+
+  <view class="capture-hero">
+    <view class="hero-copy">
+      <text class="hero-title">拍照录题</text>
+    </view>
+    <view class="hero-art" aria-hidden="true">
+      <view class="art-frame">
+        <view class="corner corner-tl"></view>
+        <view class="corner corner-tr"></view>
+        <view class="corner corner-bl"></view>
+        <view class="corner corner-br"></view>
+        <view class="paper">
+          <view class="paper-head"></view>
+          <text class="paper-math">y = −x² + 6x − 5</text>
+          <view class="paper-line"></view>
+          <view class="paper-line short"></view>
+          <view class="paper-check">✓</view>
+        </view>
+        <view class="scan-line"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="capture-actions">
+    <button class="btn btn-primary capture-button" hover-class="pressed" data-source="camera" disabled="{{choosing || uploading}}" bindtap="choosePhoto">
+      <image class="action-icon" src="/assets/tabs/camera-white.png" aria-hidden="true" />
+      <text>开始拍照</text>
+    </button>
+    <button class="btn btn-secondary capture-button" hover-class="pressed" data-source="album" disabled="{{choosing || uploading}}" bindtap="choosePhoto">
+      <image class="action-icon" src="/assets/tabs/album.png" aria-hidden="true" />
+      <text>从相册选择</text>
+    </button>
+  </view>
+
+  <view class="card photo-panel" id="photoPreview" wx:if="{{photoPath}}">
+    <view class="section-heading"><text class="section-title">照片预览</text></view>
+    <image class="photo-preview" src="{{photoPath}}" mode="aspectFit" aria-label="待上传照片，点按放大" bindtap="previewPhoto" />
+    <view class="capture-actions">
+      <button class="btn btn-secondary capture-button" disabled="{{choosing || uploading}}" bindtap="discardPhoto">移除照片</button>
+      <button class="btn btn-primary capture-button" disabled="{{choosing || uploading}}" loading="{{uploading}}" bindtap="sendPhoto">{{uploading ? (progress ? '上传中 ' + progress + '%' : '上传中') : '上传到电脑'}}</button>
+    </view>
+    <text class="photo-message" wx:if="{{message}}">{{message}}</text>
+    <navigator class="photo-login" wx:if="{{needsLogin}}" url="/pages/web-login/index" hover-class="pressed">去连接电脑</navigator>
+  </view>
+  <text class="photo-message" wx:elif="{{message}}">{{message}}</text>
+
+  <view class="card photo-panel" id="photoReceipt" wx:if="{{receipt}}">
+    <view class="section-heading">
+      <text class="section-title">{{receipt.cloud ? '题图已发送' : '取件码'}}</text><text class="pill green">上传成功</text>
+    </view>
+    <text wx:if="{{!receipt.cloud}}" class="receipt-code" user-select>{{receipt.code}}</text>
+    <text class="caption block">有效至 {{receipt.expiryLabel}}</text>
+    <view wx:if="{{!receipt.cloud}}" class="action-area">
+      <button class="btn btn-secondary" bindtap="copyCode">复制取件码</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-heading"><text class="section-title">我的班级</text></view>
+    <view class="card relay-menu">
+      <navigator class="relay-row" url="/pages/classroom/index"><view class="row-copy"><text class="row-title">学生班级</text></view><view class="chevron"></view></navigator>
+    </view>
+  </view>
+  <view class="section">
+    <view class="section-heading"><text class="section-title">电脑端接力</text></view>
+    <view class="card relay-menu">
+      <navigator class="relay-row" url="/pages/web-login/index" hover-class="pressed">
+        <view class="relay-icon mint"><image class="relay-image" src="/assets/tabs/login.png" aria-hidden="true" /></view>
+        <view class="row-copy">
+          <text class="row-title">登录网页版</text>
+        </view>
+        <view class="chevron"></view>
+      </navigator>
+      <navigator class="relay-row" url="/pages/transfer/index" hover-class="pressed">
+        <view class="relay-icon blue"><image class="relay-image" src="/assets/tabs/transfer.png" aria-hidden="true" /></view>
+        <view class="row-copy">
+          <text class="row-title">电脑接收指南</text>
+        </view>
+        <view class="chevron"></view>
+      </navigator>
+    </view>
+  </view>
+  <view class="action-area">
+    <navigator class="btn btn-secondary" url="/pages/welcome/index?choose=1" open-type="reLaunch" hover-class="pressed">切换身份</navigator>
+  </view>
+</view>

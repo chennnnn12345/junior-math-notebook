@@ -1,0 +1,45 @@
+<view class="screen">
+  <view class="page-heading">
+    <text class="page-title">打印错题</text>
+  </view>
+
+  <view class="card selection-card">
+    <view class="section-heading print-heading">
+      <text class="section-title">选择错题</text>
+      <text class="pill">已选 {{selectedCount}} 道</text>
+    </view>
+    <checkbox-group bindchange="selectMistakes">
+      <label class="print-row" wx:for="{{mistakes}}" wx:key="id">
+        <checkbox class="print-checkbox" value="{{item.id}}" checked="{{item.checked}}" color="#2852D5" />
+        <view class="row-copy">
+          <text class="row-title">{{item.title}}</text>
+          <text class="row-meta">{{item.knowledge}}</text>
+        </view>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="section print-settings">
+    <view class="section-heading">
+      <text class="section-title">A4 版式</text>
+    </view>
+    <view class="card settings-card">
+      <label class="settings-row">
+        <view class="row-copy">
+          <text class="row-title">包含答案与解析</text>
+        </view>
+        <switch class="settings-switch" color="#2852D5" checked="{{withAnswers}}" data-setting="withAnswers" bindchange="changeSetting" />
+      </label>
+      <label class="settings-row">
+        <view class="row-copy">
+          <text class="row-title">预留作答空间</text>
+        </view>
+        <switch class="settings-switch" color="#2852D5" checked="{{withSpace}}" data-setting="withSpace" bindchange="changeSetting" />
+      </label>
+    </view>
+  </view>
+
+  <view class="action-area center">
+    <button size="mini" class="btn btn-primary" disabled="{{selectedCount === 0}}" bindtap="showExportNotice" hover-class="pressed">生成 PDF</button>
+  </view>
+</view>

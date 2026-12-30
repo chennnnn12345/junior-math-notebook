@@ -1,0 +1,33 @@
+<view class="screen">
+  <view class="page-heading">
+    <text class="page-title">确认网页登录</text>
+  </view>
+
+  <view class="card login-card">
+    <view class="device-icon"><image class="device-image" src="/assets/tabs/transfer.png" aria-hidden="true" /></view>
+    <text class="section-title block">{{binding ? '绑定微信' : (role === 'teacher' ? '登录网页教师端' : '登录网页学生端')}}</text>
+    <view class="login-detail" wx:if="{{userId}}">
+      <text class="pill neutral">{{cloudMode ? '微信账号' : '联调测试账号'}}</text>
+      <view class="login-row"><text class="muted">用户 ID</text><text class="user-id" user-select>{{userId}}</text></view>
+    </view>
+    <view class="login-form stack">
+      <picker range="{{modes}}" value="{{modeIndex}}" bindchange="changeMode" disabled="{{busy}}"><view class="caption">连接方式 · {{mode}} ▾</view></picker>
+      <input wx:if="{{mode === '局域网电脑'}}" class="code-input" placeholder="首次连接：粘贴局域网连接信息" value="{{setup}}" bindinput="changeSetup" disabled="{{busy}}" maxlength="90" />
+      <picker wx:if="{{mode !== '云端微信' && profiles.length > 1}}" range="{{profiles}}" value="{{profileIndex}}" bindchange="selectProfile" disabled="{{busy}}">
+        <view class="caption">本机 / 局域网联调身份 · {{profiles[profileIndex]}} ▾</view>
+      </picker>
+      <input wx:if="{{cloudMode}}" class="code-input" placeholder="输入六位登录码或粘贴绑定码" value="{{code}}" bindinput="changeCode" disabled="{{busy}}" maxlength="34" />
+      <input wx:else class="code-input" type="number" placeholder="输入网页上的六位数字" value="{{code}}" bindinput="changeCode" disabled="{{busy}}" maxlength="6" />
+      <button size="mini" class="btn btn-primary" wx:if="{{checked}}" loading="{{busy}}" disabled="{{busy}}" bindtap="confirm">{{busy ? '正在确认…' : (binding ? '确认绑定微信' : (role === 'teacher' ? '确认登录教师端' : '确认登录学生端'))}}</button>
+      <button size="mini" class="btn btn-secondary" wx:else loading="{{busy}}" disabled="{{busy || !codeReady}}" bindtap="check">{{busy ? '正在查看请求…' : (binding ? '查看绑定请求' : '查看登录请求')}}</button>
+    </view>
+    <button wx:if="{{mode === '本机模拟器' && !userId && !checked}}" size="mini" class="btn btn-secondary login-start" disabled="{{busy}}" bindtap="signIn">登录本机测试账号</button>
+    <text class="caption block login-message" wx:if="{{message}}">{{message}}</text>
+  </view>
+
+  <view class="action-area stack center">
+    <button wx:if="{{!cloudMode && userId}}" size="mini" class="btn btn-secondary" disabled="{{busy}}" bindtap="logout">退出小程序登录</button>
+    <button class="btn btn-secondary" bindtap="returnToWorkspace">返回小程序</button>
+    <navigator class="btn btn-secondary" url="/pages/welcome/index?choose=1" open-type="reLaunch" hover-class="pressed">切换身份</navigator>
+  </view>
+</view>

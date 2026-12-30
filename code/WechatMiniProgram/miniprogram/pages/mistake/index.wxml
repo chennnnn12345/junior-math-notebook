@@ -1,0 +1,27 @@
+<view class="screen">
+  <block wx:if="{{mistake}}">
+    <view class="page-heading">
+      <text class="pill {{mistake.tone}}">{{mistake.status}}</text>
+      <text class="page-title detail-title">{{mistake.title}}</text>
+      <text class="page-subtitle">{{mistake.knowledge}} · 示例错题</text>
+    </view>
+    <view class="stack">
+      <view class="card detail-card">
+        <text class="section-title">题目</text>
+        <text class="detail-text" user-select>{{mistake.question}}</text>
+      </view>
+      <view class="card detail-card">
+        <text class="section-title">错因记录</text>
+        <text class="detail-text">{{mistake.note}}</text>
+      </view>
+      <view class="card detail-card">
+        <text class="section-title">解题思路</text>
+        <text class="detail-text">{{mistake.explanation}}</text>
+      </view>
+    </view>
+  </block>
+  <view class="card detail-card" wx:else>
+    <text class="section-title">找不到这道错题</text>
+    <navigator class="btn btn-secondary" url="/pages/mistakes/index" open-type="switchTab">返回错题快览</navigator>
+  </view>
+</view>

@@ -1,0 +1,25 @@
+<view class="screen">
+  <view class="page-heading">
+    <text class="page-title">电脑接收照片</text>
+  </view>
+
+  <view class="section">
+    <view class="card step-card">
+      <view class="step">
+        <text class="step-index">1</text>
+        <view class="row-copy"><text class="row-title">登录电脑网页</text><text class="step-instruction">在小程序输入网页上的六位登录码并确认。</text></view>
+      </view>
+      <view class="step">
+        <text class="step-index">2</text>
+        <view class="row-copy"><text class="row-title">上传照片</text><text class="step-instruction">在拍照页选图，点「上传到电脑」。</text></view>
+      </view>
+      <view class="step">
+        <text class="step-index">3</text>
+        <view class="row-copy"><text class="row-title">在网页领取照片</text><text class="step-instruction">24 小时内，在网页「照片接收与备份」点「接收到错题本」。</text></view>
+      </view>
+    </view>
+  </view>
+  <view class="action-area">
+    <navigator class="btn btn-secondary" url="/pages/index/index" open-type="switchTab" hover-class="pressed">返回拍照页</navigator>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+.login-card { padding: 31rpx 25rpx 25rpx; text-align: center; }
+.device-icon { width: 83rpx; height: 83rpx; margin: 0 auto 13rpx; display: flex; justify-content: center; align-items: center; border-radius: 23rpx; background: #eaf0ff; }
+.device-image { width: 44rpx; height: 44rpx; }
+.login-card .pill { margin-top: 9rpx; }
+.login-detail { margin: 21rpx 0 14rpx; border-radius: 20rpx; background: #f3f6fc; padding: 5rpx 17rpx; }
+.login-row { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; padding: 12rpx 0; font-size: 25rpx; }
+.login-row + .login-row { border-top: 1rpx solid #e1e8f5; }
+.user-id { font-family: monospace; font-size: 21rpx; overflow-wrap: anywhere; }
+.login-form { margin-top: 20rpx; }
+.code-input { min-height: 81rpx; border: 1rpx solid #dce5f8; border-radius: 20rpx; padding: 0 18rpx; text-align: left; font-size: 24rpx; }
+.login-start { margin-top: 23rpx !important; }
+.login-message { margin-top: 17rpx; }

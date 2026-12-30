@@ -1,0 +1,16 @@
+.panel { padding:28rpx; margin-top:20rpx; }
+.toolbar,.buttons { display:flex; align-items:center; justify-content:space-between; gap:16rpx; }
+.toolbar button,.buttons button { margin:0; color:#2852a2; background:#e8efff; font-size:24rpx; }
+.toolbar picker,.choice { color:#2148ad; padding:12rpx 16rpx; border-radius:12rpx; background:#edf2ff; }
+.classroom label { display:block; font-size:24rpx; color:#425271; }
+.classroom input,.classroom textarea { width:100%; background:#f6f8fc; border:1rpx solid #dae2f3; border-radius:12rpx; padding:14rpx; margin-top:8rpx; font-size:28rpx; color:#172448; }
+.classroom input { height:76rpx; }
+.classroom textarea { height:150rpx; box-sizing:border-box; }
+.code { font-size:40rpx; font-family:monospace; letter-spacing:3rpx; color:#234cae; }
+.body-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.message { display:block; margin:18rpx 0; color:#44547a; }
+.past-answer { padding:20rpx; background:#f4f7fe; border-radius:14rpx; }
+.past-answer .buttons { flex-wrap:wrap; gap:8rpx; }
+
+.workspace-actions { display: flex; gap: 16rpx; margin-bottom: 22rpx; }
+.workspace-actions .btn { flex: 1; min-width: 0; }

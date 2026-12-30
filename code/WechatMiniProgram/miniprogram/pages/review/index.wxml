@@ -1,0 +1,37 @@
+<view class="screen">
+  <view class="page-heading">
+    <text class="page-title">今日复习</text>
+  </view>
+
+  <view class="review-progress">
+    <view class="section-heading progress-copy">
+      <text>示例练习</text>
+      <text>第 {{questionIndex + 1}} / {{total}} 题</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{(questionIndex + 1) * 100 / total}}%;"></view>
+    </view>
+  </view>
+
+  <view class="card review-card">
+    <text class="pill">{{question.knowledge}}</text>
+    <text class="question">{{question.question}}</text>
+    <view class="option-list">
+      <button
+        wx:for="{{question.options}}"
+        wx:key="key"
+        size="mini"
+        class="option {{selected === item.key ? 'selected' : ''}}"
+        data-option="{{item.key}}"
+        bindtap="selectOption"
+      >
+        <text class="option-letter">{{item.key}}</text>
+        <text>{{item.label}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="action-area center">
+    <button size="mini" class="btn btn-primary" bindtap="nextQuestion" hover-class="pressed">{{questionIndex + 1 === total ? '返回第一题' : '下一道示例'}}</button>
+  </view>
+</view>

@@ -1,0 +1,23 @@
+<view class="screen welcome">
+  <view class="welcome-header">
+    <text class="welcome-brand">AI 错题本 · 初中数学</text>
+    <text class="page-title">选择你的身份</text>
+  </view>
+
+  <view class="stack">
+    <button class="role-card student" bindtap="select" data-role="student" disabled="{{choosing}}" hover-class="role-pressed">
+      <view class="role-icon"><image src="/assets/tabs/book-active.png" mode="aspectFit" aria-hidden="true" /></view>
+      <view class="row-copy">
+        <text class="role-title">我是学生</text>
+      </view>
+      <view class="chevron" aria-hidden="true"></view>
+    </button>
+    <button class="role-card teacher" bindtap="select" data-role="teacher" disabled="{{choosing}}" hover-class="role-pressed">
+      <view class="role-icon"><image src="/assets/tabs/review-active.png" mode="aspectFit" aria-hidden="true" /></view>
+      <view class="row-copy">
+        <text class="role-title">我是老师</text>
+      </view>
+      <view class="chevron" aria-hidden="true"></view>
+    </button>
+  </view>
+</view>

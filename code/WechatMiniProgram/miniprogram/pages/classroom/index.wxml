@@ -1,0 +1,114 @@
+<template name="revisions">
+  <block wx:if="{{sub.number > 1}}">
+    <button wx:if="{{!revision}}" class="btn btn-secondary" bindtap="history" data-step="-1" disabled="{{busy}}">查看订正记录</button>
+    <view wx:else class="past-answer stack">
+      <text class="row-title">第 {{revision.number}} 次作答</text>
+      <text wx:if="{{revision.submittedLabel}}" class="caption">{{revision.submittedLabel}}</text>
+      <text class="body-text">{{revision.answer}}</text>
+      <text class="row-title">当时的教师反馈</text>
+      <text wx:if="{{revision.reviewedLabel}}" class="caption">{{revision.reviewedLabel}}</text>
+      <text class="body-text">{{revision.feedback || '本次作答未收到反馈。'}}</text>
+      <view class="buttons">
+        <button size="mini" bindtap="history" data-step="-1" disabled="{{busy || revision.number <= 1}}">更早一次</button>
+        <button size="mini" bindtap="history" data-step="1" disabled="{{busy || revision.number >= sub.number - 1}}">较新一次</button>
+        <button size="mini" bindtap="closeHistory" disabled="{{busy}}">收起</button>
+      </view>
+    </view>
+  </block>
+</template>
+<view class="screen classroom">
+  <view class="page-heading">
+    <text class="page-title">{{teacher ? '教师工作台' : '我的班级'}}</text>
+    <text wx:if="{{room}}" class="page-subtitle">{{room.name}}</text>
+  </view>
+  <view wx:if="{{teacher}}" class="workspace-actions">
+    <navigator class="btn btn-secondary" url="/pages/web-login/index">登录网页版</navigator>
+    <navigator class="btn btn-secondary" url="/pages/welcome/index?choose=1" open-type="reLaunch">切换身份</navigator>
+  </view>
+  <view class="toolbar">
+    <picker wx:if="{{simulator}}" range="{{modes}}" value="{{modeIndex}}" bindchange="changeMode" disabled="{{busy}}"><text>{{modes[modeIndex]}} ▾</text></picker>
+    <text wx:else class="caption">{{mode === 'cloud' ? '微信班级' : '局域网联调'}}</text>
+    <button size="mini" disabled="{{busy}}" bindtap="refresh">刷新班级</button>
+  </view>
+  <text wx:if="{{busy || message}}" class="message">{{busy ? '正在同步班级…' : message}}</text>
+  <navigator wx:if="{{!teacher && !ready && !busy && mode === 'local'}}" class="btn btn-secondary" url="/pages/web-login/index">登录网页版 / 连接本机账号</navigator>
+
+  <view wx:if="{{ready && !room}}" class="card panel stack">
+    <text class="section-title">{{teacher ? '创建班级' : '加入教师的班级'}}</text>
+    <label wx:if="{{!teacher}}">班级邀请码<input placeholder="输入教师提供的 12 位邀请码" maxlength="12" data-field="code" bindinput="edit" value="{{fields.code}}" disabled="{{busy}}"/></label>
+    <label>{{teacher ? '班级名称' : '班内姓名'}}<input placeholder="{{teacher ? '例如：九年级一班' : '输入教师能识别的姓名'}}" maxlength="{{teacher ? 40 : 24}}" data-field="name" bindinput="edit" value="{{fields.name}}" disabled="{{busy}}"/></label>
+    <button class="btn btn-primary" disabled="{{busy}}" bindtap="act" data-action="{{teacher ? 'create' : 'join'}}">{{teacher ? '创建并获取邀请码' : '确认加入'}}</button>
+  </view>
+
+  <block wx:if="{{ready && room}}">
+    <view wx:if="{{teacher}}" class="card panel stack">
+      <text class="section-title">邀请学生</text>
+      <text class="code" user-select>{{room.code}}</text><text class="caption">有效至 {{expiry}}</text>
+      <view class="buttons"><button bindtap="copy" disabled="{{busy}}">复制邀请码</button><button bindtap="rotate" disabled="{{busy}}">换新码</button></view>
+    </view>
+    <view wx:if="{{teacher}}" class="card panel stack">
+      <text class="section-title">布置新任务</text>
+      <label>任务标题<input placeholder="例如：相似三角形订正" maxlength="60" data-field="title" value="{{fields.title}}" bindinput="edit" disabled="{{busy}}"/></label>
+      <label>题目或练习要求<textarea maxlength="500" data-field="body" value="{{fields.body}}" bindinput="edit" disabled="{{busy}}"/></label>
+      <button class="btn btn-primary" disabled="{{busy}}" bindtap="act" data-action="publish">发布给全班</button>
+    </view>
+    <view class="card panel stack">
+      <text class="section-title">班级任务</text>
+      <block wx:if="{{room.task}}">
+        <picker range="{{room.tasks}}" range-key="title" value="{{taskIndex}}" bindchange="chooseTask" disabled="{{busy}}"><view class="choice">{{room.task.title}} ▾</view></picker>
+        <text class="body-text">{{room.task.body}}</text>
+        <text wx:if="{{teacher}}" class="caption">{{room.members.length}} 位学生 · {{done}} 人已提交 · {{reviewed}} 人已收到反馈</text>
+        <block wx:else>
+          <block wx:if="{{room.me.submission}}">
+            <text class="row-title">第 {{room.me.submission.number || 1}} 次作答</text><text class="body-text">{{room.me.submission.answer}}</text>
+            <text class="row-title">教师反馈</text><text class="body-text">{{room.me.submission.feedback || '等待教师反馈。'}}</text>
+            <template is="revisions" data="{{sub:room.me.submission, revision:revision, busy:busy}}"/>
+          </block>
+          <label>{{room.me.submission ? '修改作答（重新提交后需重新批阅）' : '我的作答'}}<textarea maxlength="500" value="{{fields.answer}}" data-field="answer" bindinput="edit" disabled="{{busy}}"/></label>
+          <button class="btn btn-primary" disabled="{{busy}}" data-action="submit" bindtap="act">{{room.me.submission ? '保存作答' : '提交给教师'}}</button>
+        </block>
+      </block>
+      <text wx:else class="caption">暂无班级任务</text>
+    </view>
+    <view wx:if="{{teacher}}" class="card panel stack">
+      <text class="section-title">学生名册 · {{room.members.length}} 人</text>
+      <picker wx:if="{{room.task && room.members.length}}" aria-label="批阅状态" range="{{stages}}" value="{{stage}}" bindchange="chooseStage" disabled="{{busy}}"><view class="choice">批阅状态 · {{stages[stage]}}（{{choices.length}} 人） ▾</view></picker>
+      <view wx:if="{{room.sharedTopics.length}}"><text class="row-title">学生分享的高频知识点</text>
+        <text class="block caption" wx:for="{{room.sharedTopics}}" wx:key="name">{{item.name}} · {{item.pupils}} 人分享</text></view>
+      <block wx:if="{{pupil}}">
+        <picker range="{{choices}}" range-key="name" value="{{pupilIndex}}" bindchange="choosePupil" disabled="{{busy}}"><view class="choice">{{pupil.name}} ▾</view></picker>
+        <text class="row-title">分享的难点</text><text class="body-text">{{pupil.note || '尚未分享学习难点。'}}</text>
+        <text class="row-title">错题摘要</text>
+        <block wx:if="{{pupil.snapshot}}"><text>已核对 {{pupil.snapshot.count}} 条错题记录</text>
+          <text wx:for="{{pupil.snapshot.topics}}" wx:key="name">{{item.name}} · {{item.count}} 条</text></block>
+        <text wx:else class="caption">尚未分享错题摘要</text>
+        <block wx:if="{{room.task}}">
+          <text class="row-title">本项作答</text><text class="body-text">{{pupil.submission ? pupil.submission.answer : '待提交'}}</text>
+          <block wx:if="{{pupil.submission}}">
+            <text class="caption">第 {{pupil.submission.number || 1}} 次作答</text>
+            <template is="revisions" data="{{sub:pupil.submission, revision:revision, busy:busy}}"/>
+            <label>教师反馈<textarea maxlength="350" value="{{fields.feedback}}" data-field="feedback" bindinput="edit" disabled="{{busy}}"/></label>
+            <button class="btn btn-primary" disabled="{{busy}}" data-action="feedback" bindtap="act">{{pupil.submission.feedback ? '更新反馈' : '发送反馈'}}</button>
+          </block>
+        </block>
+        <button class="btn btn-secondary" bindtap="removePupil" disabled="{{busy}}">移出班级</button>
+      </block>
+      <text wx:else class="caption">{{room.members.length ? '没有匹配的学生' : '暂无学生'}}</text>
+    </view>
+    <block wx:else>
+      <view class="card panel stack">
+        <text class="section-title">分享学习难点</text>
+        <label>我想请教的问题<textarea maxlength="200" value="{{fields.note}}" data-field="note" bindinput="edit" disabled="{{busy}}"/></label>
+        <button class="btn btn-secondary" data-action="share" bindtap="act" disabled="{{busy}}">仅分享给本班教师</button>
+        <button wx:if="{{room.me.note}}" class="btn btn-secondary" disabled="{{busy}}" data-action="unshare" bindtap="act">撤回分享</button>
+      </view>
+      <view wx:if="{{room.me.snapshot}}" class="card panel stack">
+        <text class="section-title">我的错题摘要</text>
+        <text>已分享 {{room.me.snapshot.count}} 条已核对记录的统计</text>
+        <text wx:for="{{room.me.snapshot.topics}}" wx:key="name">{{item.name}} · {{item.count}} 条</text>
+        <button class="btn btn-secondary" bindtap="act" data-action="revokeSummary" disabled="{{busy}}">撤回错题摘要</button>
+      </view>
+      <view class="card panel stack"><text class="row-title">班内姓名 · {{room.me.name}}</text><button class="btn btn-secondary" bindtap="leave" disabled="{{busy}}">退出班级</button></view>
+    </block>
+  </block>
+</view>
